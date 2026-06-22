@@ -1,0 +1,165 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Temperature Converter</title>
+
+<style>
+*{
+    margin:0;
+    padding:0;
+    box-sizing:border-box;
+    font-family: Arial, sans-serif;
+}
+
+body{
+    background: linear-gradient(135deg,#4facfe,#00f2fe);
+    height:100vh;
+    display:flex;
+    justify-content:center;
+    align-items:center;
+}
+
+.container{
+    background:white;
+    padding:30px;
+    border-radius:15px;
+    width:350px;
+    box-shadow:0 5px 15px rgba(0,0,0,0.2);
+}
+
+h1{
+    text-align:center;
+    margin-bottom:20px;
+    color:#333;
+}
+
+label{
+    display:block;
+    margin-top:10px;
+    margin-bottom:5px;
+    font-weight:bold;
+}
+
+input, select{
+    width:100%;
+    padding:10px;
+    border:1px solid #ccc;
+    border-radius:8px;
+    font-size:16px;
+}
+
+button{
+    width:100%;
+    margin-top:20px;
+    padding:12px;
+    border:none;
+    border-radius:8px;
+    background:#007bff;
+    color:white;
+    font-size:16px;
+    cursor:pointer;
+}
+
+button:hover{
+    background:#0056b3;
+}
+
+.result{
+    margin-top:20px;
+    padding:15px;
+    background:#f4f4f4;
+    border-radius:8px;
+}
+
+.error{
+    color:red;
+    margin-top:10px;
+    text-align:center;
+    font-weight:bold;
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+    <h1>Temperature Converter</h1>
+
+    <label>Enter Temperature</label>
+    <input type="number" id="temp" placeholder="Enter value">
+
+    <label>Select Unit</label>
+    <select id="unit">
+        <option value="C">Celsius (°C)</option>
+        <option value="F">Fahrenheit (°F)</option>
+        <option value="K">Kelvin (K)</option>
+    </select>
+
+    <button onclick="convertTemp()">Convert</button>
+
+    <div class="error" id="error"></div>
+
+    <div class="result" id="result">
+        Converted values will appear here.
+    </div>
+</div>
+
+<script>
+function convertTemp() {
+
+    let temp = parseFloat(document.getElementById("temp").value);
+    let unit = document.getElementById("unit").value;
+    let result = document.getElementById("result");
+    let error = document.getElementById("error");
+
+    error.innerHTML = "";
+
+    if (isNaN(temp)) {
+        error.innerHTML = "Please enter a valid number.";
+        result.innerHTML = "";
+        return;
+    }
+
+    // Absolute zero validation
+    if (
+        (unit === "C" && temp < -273.15) ||
+        (unit === "F" && temp < -459.67) ||
+        (unit === "K" && temp < 0)
+    ) {
+        error.innerHTML = "Temperature cannot be below absolute zero.";
+        result.innerHTML = "";
+        return;
+    }
+
+    let c, f, k;
+
+    if (unit === "C") {
+        c = temp;
+        f = (c * 9/5) + 32;
+        k = c + 273.15;
+    }
+
+    else if (unit === "F") {
+        f = temp;
+        c = (f - 32) * 5/9;
+        k = c + 273.15;
+    }
+
+    else {
+        k = temp;
+        c = k - 273.15;
+        f = (c * 9/5) + 32;
+    }
+
+    result.innerHTML = `
+        <h3>Converted Values</h3>
+        <p><strong>Celsius:</strong> ${c.toFixed(2)} °C</p>
+        <p><strong>Fahrenheit:</strong> ${f.toFixed(2)} °F</p>
+        <p><strong>Kelvin:</strong> ${k.toFixed(2)} K</p>
+    `;
+}
+</script>
+
+</body>
+</html>
